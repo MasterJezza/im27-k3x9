@@ -1,0 +1,33 @@
+{
+  "_om": "Veckoplan som scripts/veckoutfall.py läser. Coachen ändrar här i stället för i tabellen i index.html. 'mall' används för veckor som saknas under 'veckor'. day: 1 = mån … 7 = sön. days: flera tillåtna dagar, första är planerad dag. minutes = planerad tid, används för veckosumman.",
+  "mall": [
+    {"day": 1, "sport": "sim",   "title": "Simning 20–25 min", "details": "Morgon. Teknikfokus.", "minutes": 25},
+    {"day": 1, "sport": "cykel", "title": "Echelon 60 min · Z2", "details": "Puls 130–145.", "minutes": 60},
+    {"day": 2, "sport": "lop",   "title": "Löpning 35–40 min · lugnt", "details": "Pulstak 145. Samtalstempo hela vägen.", "minutes": 40},
+    {"day": 3, "sport": "cykel", "title": "Echelon långpass 90 min", "key": true, "details": "Z2, puls 130–145 och högst 130 W, det som nås först. Notera watt vid puls 135–140.", "minutes": 90},
+    {"day": 4, "sport": "sim",   "title": "Simning 20–25 min", "details": "Morgon.", "minutes": 25},
+    {"day": 4, "sport": "lop",   "title": "Löpning 45 min · 5 × 3 min", "key": true, "details": "15 min uppvärmning → 5 × 3 min Z4 (165–172), 2 min jogg mellan → 10 min nedvarvning.", "minutes": 45},
+    {"day": 5, "sport": "vila",  "title": "Vila", "details": "Fast vila inför helgens långpass."},
+    {"days": [6, 7], "sport": "lop", "title": "Långlöpning 70–90 min", "key": true, "details": "Pulstak 145. Flytta till söndag om lördagen inte går.", "minutes": 80},
+    {"day": 7, "sport": "styrka", "title": "Vila eller styrka 30 min", "optional": true, "details": "Reservdag för långlöpningen."}
+  ],
+  "veckor": {
+    "2026-W50": {
+      "total": "5:45",
+      "sessions": [
+        {"day": 1, "sport": "sim", "title": "Simning", "details": "Morgon.", "minutes": 25},
+        {"day": 1, "sport": "cykel", "title": "Zwift FTP-test", "details": "20-minuterstest.", "minutes": 60, "kommentar": "20 min 183,4 W @ 173 → FTP cirka 174 W. Veckans första hårda pass."},
+        {"day": 2, "sport": "lop", "title": "Löpning 35 min · lugnt", "details": "Pulstak 145. Sänk farten när hela meningar blir svåra att säga. Ingen fartökning på slutet.", "minutes": 35},
+        {"day": 3, "sport": "cykel", "title": "Echelon 90 min · baslinje", "key": true, "details": "15 min uppvärmning → 60 min jämnt i Z2 på puls 135–140 → 15 min nedvarvning. Notera snittwatten för 60-minutersblocket; den landar troligen på 115–130 W. Tak 130 W även om pulsen är låg. Puls från H10. Helt lugnt efter måndagens FTP-test.", "minutes": 90},
+        {"day": 4, "sport": "sim", "title": "Simning 800 m", "details": "8 × 100 m med 20 s vila. Fokus på att andas ut hela tiden under vattnet.", "minutes": 25},
+        {"day": 4, "sport": "lop", "title": "Löpning 45 min · 5 × 3 min", "key": true, "details": "15 min lugn uppvärmning → 5 × 3 min i Z4 (165–172), 2 min lugn jogg mellan → 10 min nedvarvning. Backa vid 172; ingen spurt. Vid smärta eller ovanlig trötthet: ersätt med lugnt pass.", "minutes": 45},
+        {"day": 5, "sport": "vila", "title": "Vila", "details": "Ingen kompensationsträning."},
+        {"days": [6, 7], "sport": "lop", "title": "Långlöpning 11 km", "key": true, "details": "Pulstak 145, cirka 75 min. Flytta till söndag om lördagen inte går.", "minutes": 75},
+        {"day": 7, "sport": "styrka", "title": "Vila eller styrka 30 min", "optional": true, "details": "Reservdag för långlöpningen."}
+      ]
+    },
+    "2026-W51": {"total": "5:30", "andringar": {"sim": {"title": "Simning 800 m"}, "lang": {"title": "Långlöpning 12 km", "minutes": 80}}},
+    "2026-W52": {"total": "6:00", "andringar": {"sim": {"title": "Simning 900 m", "details": "12 × 75 m med 20 s vila."}, "mon_cykel": {"title": "Echelon 3 × 10 min", "details": "3 × 10 min på 150–160 W, puls högst 165.", "key": true}, "lang": {"title": "Långlöpning 13 km", "minutes": 85}}},
+    "2026-W53": {"total": "3:30", "andringar": {"sim": {"title": "Simning 600–800 m"}, "lang": {"title": "Långlöpning 10 km", "minutes": 65}}}
+  }
+}

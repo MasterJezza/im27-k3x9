@@ -28,5 +28,7 @@ else
   git commit --only -m "Dashboard-uppdatering $(date '+%Y-%m-%d %H:%M')" -- index.html publish.sh
 fi
 
+# Veckoutfall-automatiken committar också till main; hämta den först.
+git pull --rebase origin main
 git push origin main
 echo "Klart! GitHub Pages uppdateras efter publiceringen."
