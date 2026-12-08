@@ -1,4 +1,4 @@
-name: Veckoutfall från Strava
+name: Veckoutfall från Strava och Apple Health
 
 on:
   schedule:
@@ -24,8 +24,21 @@ jobs:
           python-version: "3.12"
       - name: Testa skriptet
         run: python -m unittest discover -s tests -v
+      - name: Hämta Apple Health-export från Dropbox
+        id: halsa
+        env:
+          DROPBOX_APP_KEY: ${{ secrets.DROPBOX_APP_KEY }}
+          DROPBOX_APP_SECRET: ${{ secrets.DROPBOX_APP_SECRET }}
+          DROPBOX_REFRESH_TOKEN: ${{ secrets.DROPBOX_REFRESH_TOKEN }}
+          DROPBOX_PATH: ${{ vars.DROPBOX_PATH }}
+        run: |
+          # Hoppa över tills Dropbox-nycklarna finns, så att Strava-delen fungerar ändå.
+          if [ -z "$DROPBOX_REFRESH_TOKEN" ]; then echo "Ingen Dropbox-nyckel, hoppar över Health."; exit 0; fi
+          python scripts/hamta_dropbox.py "$RUNNER_TEMP/halsa"
+          echo "dir=$RUNNER_TEMP/halsa" >> "$GITHUB_OUTPUT"
       - name: För in utfall och flytta fram datum
         env:
+          HEALTH_EXPORT: ${{ steps.halsa.outputs.dir }}
           STRAVA_CLIENT_ID: ${{ secrets.STRAVA_CLIENT_ID }}
           STRAVA_CLIENT_SECRET: ${{ secrets.STRAVA_CLIENT_SECRET }}
           STRAVA_REFRESH_TOKEN: ${{ secrets.STRAVA_REFRESH_TOKEN }}

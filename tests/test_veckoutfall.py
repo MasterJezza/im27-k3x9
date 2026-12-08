@@ -8,6 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 import veckoutfall as v  # noqa: E402
+import halsa  # noqa: E402
 
 PLAN = json.loads((ROOT / "plan" / "vecka.json").read_text(encoding="utf-8"))
 AKT = [a for a in (v.normalisera(x) for x in json.loads((ROOT / "tests" / "aktiviteter_v50.json").read_text())) if a]
@@ -40,6 +41,18 @@ class Veckoutfall(unittest.TestCase):
 
     def test_veckospann_over_manadsskifte(self):
         self.assertEqual(v.veckospann(dt.date(2026, 12, 28)), "28 december–3 januari")
+
+
+    def test_halsa_veckosnitt(self):
+        data = halsa.las(ROOT / "tests" / "halsa_export.json")
+        rad = halsa.rendera(data, MON, dt.date(2026, 12, 8))
+        self.assertIn("vilopuls 53 (förra veckan 54)", rad)
+        self.assertIn("HRV 100 ms (förra veckan 96)", rad)
+        self.assertIn("sömn 6,8 h", rad)  # 7,1 och 6,4 (core+deep+rem när asleep saknas)
+        self.assertIn("vikt 73,4 kg (6 dec)", rad)
+
+    def test_halsa_utan_data(self):
+        self.assertIn("ingen data", halsa.rendera({}, MON, dt.date(2026, 12, 8)))
 
 
 if __name__ == "__main__":

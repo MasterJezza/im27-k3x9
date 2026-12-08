@@ -11,6 +11,7 @@ Användning:
   python3 scripts/veckoutfall.py --today 2026-12-10   # låtsas att det är ett annat datum (test)
 
 Miljövariabler för API-läget: STRAVA_CLIENT_ID, STRAVA_CLIENT_SECRET, STRAVA_REFRESH_TOKEN.
+Med --health (eller HEALTH_EXPORT) läggs också veckosnitt från Apple Health in.
 Endast standardbiblioteket används.
 """
 from __future__ import annotations
@@ -47,6 +48,7 @@ IGNORERA = {"Walk", "Hike"}  # promenader räknas inte som träningspass i dashb
 
 MARK_VECKA = ("<!-- AUTO:VECKA START -->", "<!-- AUTO:VECKA SLUT -->")
 MARK_RUBRIK = ("<!-- AUTO:VECKORUBRIK START -->", "<!-- AUTO:VECKORUBRIK SLUT -->")
+MARK_HALSA = ("<!-- AUTO:HALSA START -->", "<!-- AUTO:HALSA SLUT -->")
 
 
 # ---------- format ----------
@@ -263,7 +265,7 @@ def ersatt(text: str, mark: tuple[str, str], nytt: str) -> str:
     m = re.search(re.escape(mark[0]) + r".*?" + re.escape(mark[1]), text, flags=re.S)
     if not m:
         sys.exit(f"Hittar inte markören {mark[0]} i index.html")
-    inne = f"{mark[0]}\n{nytt}\n  {mark[1]}" if "\n" in nytt else f"{mark[0]}{nytt}{mark[1]}"
+    inne = f"{mark[0]}\n{nytt.rstrip()}\n  {mark[1]}" if "\n" in nytt else f"{mark[0]}{nytt}{mark[1]}"
     return text[:m.start()] + inne + text[m.end():]
 
 
@@ -303,6 +305,8 @@ def main() -> None:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--activities", help="JSON-fil med Strava-aktiviteter i stället för API-anrop")
     p.add_argument("--today", help="Datum att räkna från, ÅÅÅÅ-MM-DD (standard: idag i Stockholm)")
+    p.add_argument("--health", default=os.environ.get("HEALTH_EXPORT"),
+                   help="Health Auto Export-JSON (fil eller mapp). Utelämnas: Health-raden lämnas orörd.")
     p.add_argument("--html", default=str(ROOT / "index.html"))
     p.add_argument("--plan", default=str(ROOT / "plan" / "vecka.json"))
     args = p.parse_args()
@@ -325,6 +329,9 @@ def main() -> None:
     ny = ersatt(text, MARK_VECKA, block)
     ny = ersatt(ny, MARK_RUBRIK, rubrik)
     ny = flytta_now(ny, info["vecka"])
+    if args.health:
+        import halsa
+        ny = ersatt(ny, MARK_HALSA, halsa.rendera(halsa.las(args.health), mon, idag) + "\n")
     if ny != text:
         path.write_text(ny, encoding="utf-8")
         print(f"Uppdaterade {path.name}: {info}")
