@@ -45,6 +45,10 @@ def las(sokvag: str | Path) -> dict[str, dict[dt.date, float]]:
         filer = sorted(sokvag.rglob("*.json"), key=lambda f: f.name)[-60:]  # filnamnen innehåller datum
     else:
         filer = [sokvag]
+    if not filer:
+        # Hellre ett tydligt fel än att skriva över dashboarden med "ingen data".
+        # Vanligaste orsaken på Macen: processen saknar åtkomst till iCloud Drive.
+        raise SystemExit(f"Hittar inga JSON-filer i {sokvag} (saknas åtkomst?). Avbryter utan ändring.")
     ut: dict[str, dict[dt.date, float]] = {m: {} for m in METRICS}
     for f in filer:
         raw = json.loads(f.read_text(encoding="utf-8"))
