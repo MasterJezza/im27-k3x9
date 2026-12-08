@@ -16,6 +16,12 @@ if [[ ! -d "$HEALTH_EXPORT_DIR" ]]; then
   exit 1
 fi
 
+# Under launchd kan macOS neka läsning av iCloud Drive utan att -d märker det.
+if ! ls "$HEALTH_EXPORT_DIR" > /dev/null; then
+  echo "Kan inte läsa $HEALTH_EXPORT_DIR. Ge /bin/bash Full Disk Access." >&2
+  exit 1
+fi
+
 # Rör inte repot om något annat pågår här (osparade ändringar i index.html).
 if ! git diff --quiet -- index.html; then
   echo "index.html har osparade ändringar; hoppar över Health-synken den här gången." >&2

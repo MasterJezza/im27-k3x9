@@ -51,6 +51,11 @@ class Veckoutfall(unittest.TestCase):
         self.assertIn("sömn 6,8 h", rad)  # 7,1 och 6,4 (core+deep+rem när asleep saknas)
         self.assertIn("vikt 73,4 kg (6 dec)", rad)
 
+    def test_halsa_tom_mapp_avbryter(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d, self.assertRaises(SystemExit):
+            halsa.las(d)
+
     def test_halsa_utan_data(self):
         self.assertIn("ingen data", halsa.rendera({}, MON, dt.date(2026, 12, 8)))
 
