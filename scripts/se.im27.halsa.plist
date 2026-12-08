@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Kör Health-synken 10:00 och 15:00. Om Macen sover då körs den när den vaknar.
+  Installation:
+    1. Byt SÖKVÄG_TILL_REPOT nedan mot repots mapp (t.ex. /Users/carl/im27-k3x9).
+    2. cp scripts/se.im27.halsa.plist ~/Library/LaunchAgents/
+    3. launchctl load ~/Library/LaunchAgents/se.im27.halsa.plist
+    4. Skapa ~/.im27-halsa med raden
+       HEALTH_EXPORT_DIR="$HOME/Library/Mobile Documents/iCloud~com~ifunography~HealthExport/Documents/Health Data"
+  Logg: /tmp/im27-halsa.log. Står där "Operation not permitted" behöver /bin/bash
+  Full Disk Access (Systeminställningar → Integritet och säkerhet), eftersom iCloud Drive är skyddat.
+-->
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>se.im27.halsa</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/bash</string>
+    <string>SÖKVÄG_TILL_REPOT/scripts/halsa_mac.sh</string>
+  </array>
+  <key>StartCalendarInterval</key>
+  <array>
+    <dict><key>Hour</key><integer>10</integer><key>Minute</key><integer>0</integer></dict>
+    <dict><key>Hour</key><integer>15</integer><key>Minute</key><integer>0</integer></dict>
+  </array>
+  <key>StandardOutPath</key><string>/tmp/im27-halsa.log</string>
+  <key>StandardErrorPath</key><string>/tmp/im27-halsa.log</string>
+</dict>
+</plist>

@@ -1,0 +1,43 @@
+name: Veckoutfall från Strava
+
+on:
+  schedule:
+    # 05:30 och 22:30 svensk vintertid (UTC+1). GitHub kör i UTC och kan bli några minuter sen.
+    - cron: "30 4 * * *"
+    - cron: "30 21 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: veckoutfall
+  cancel-in-progress: false
+
+jobs:
+  uppdatera:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Testa skriptet
+        run: python -m unittest discover -s tests -v
+      - name: För in utfall och flytta fram datum
+        env:
+          STRAVA_CLIENT_ID: ${{ secrets.STRAVA_CLIENT_ID }}
+          STRAVA_CLIENT_SECRET: ${{ secrets.STRAVA_CLIENT_SECRET }}
+          STRAVA_REFRESH_TOKEN: ${{ secrets.STRAVA_REFRESH_TOKEN }}
+        run: python scripts/veckoutfall.py
+      - name: Committa om något ändrats
+        run: |
+          if git diff --quiet -- index.html; then
+            echo "Inget nytt."
+            exit 0
+          fi
+          git config user.name "veckoutfall-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Veckoutfall auto-synk $(TZ=Europe/Stockholm date '+%Y-%m-%d %H:%M')" -- index.html
+          git pull --rebase origin main
+          git push origin HEAD:main

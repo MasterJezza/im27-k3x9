@@ -1,0 +1,9 @@
+[
+ {"id":"21264658329","name":"Zwift FTP","sport_type":"VirtualRide","start_date_local":"2026-12-07T19:29:31Z","moving_time":3477,"elapsed_time":3625,"distance":24022.9,"average_watts":131.6,"average_heartrate":148},
+ {"id":"21257138211","name":"Simning på morgonen","sport_type":"Swim","start_date_local":"2026-12-07T06:34:16Z","moving_time":948,"elapsed_time":1713,"distance":625},
+ {"id":"x1","name":"Löpning","sport_type":"Run","start_date_local":"2026-12-08T17:30:00Z","moving_time":2160,"distance":5300,"average_heartrate":139.4},
+ {"id":"x2","name":"Echelon","sport_type":"VirtualRide","start_date_local":"2026-12-10T18:00:00Z","moving_time":5400,"distance":40000,"average_watts":124,"average_heartrate":137},
+ {"id":"x3","name":"Promenad","sport_type":"Walk","start_date_local":"2026-12-09T12:00:00Z","moving_time":3000,"distance":4000},
+ {"id":"x4","name":"Långpass","sport_type":"Run","start_date_local":"2026-12-13T10:00:00Z","moving_time":4500,"distance":11200,"average_heartrate":142},
+ {"id":"x5","name":"Styrka","sport_type":"WeightTraining","start_date_local":"2026-12-11T10:00:00Z","moving_time":1500}
+]
