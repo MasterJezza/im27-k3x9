@@ -307,6 +307,8 @@ def main() -> None:
     p.add_argument("--today", help="Datum att räkna från, ÅÅÅÅ-MM-DD (standard: idag i Stockholm)")
     p.add_argument("--health", default=os.environ.get("HEALTH_EXPORT"),
                    help="Health Auto Export-JSON (fil eller mapp). Utelämnas: Health-raden lämnas orörd.")
+    p.add_argument("--endast-halsa", action="store_true",
+                   help="Uppdatera bara Health-raden (körs från Macen), rör inte Strava-delen.")
     p.add_argument("--html", default=str(ROOT / "index.html"))
     p.add_argument("--plan", default=str(ROOT / "plan" / "vecka.json"))
     args = p.parse_args()
@@ -314,6 +316,18 @@ def main() -> None:
     idag = dt.date.fromisoformat(args.today) if args.today else dt.datetime.now(TZ).date()
     mon = idag - dt.timedelta(days=idag.weekday())
     plan = json.loads(Path(args.plan).read_text(encoding="utf-8"))
+
+    if args.endast_halsa:
+        if not args.health:
+            sys.exit("--endast-halsa kräver --health eller HEALTH_EXPORT.")
+        import halsa
+        path = Path(args.html)
+        text = path.read_text(encoding="utf-8")
+        ny = ersatt(text, MARK_HALSA, halsa.rendera(halsa.las(args.health), mon, idag) + "\n")
+        print("Uppdaterade Health-raden." if ny != text else "Health-raden oförändrad.")
+        if ny != text:
+            path.write_text(ny, encoding="utf-8")
+        return
 
     if args.activities:
         raw = json.loads(Path(args.activities).read_text(encoding="utf-8"))

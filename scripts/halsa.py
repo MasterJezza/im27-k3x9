@@ -2,7 +2,8 @@
 
 Läser en eller flera exportfiler ({"data": {"metrics": [...]}}) och räknar fram
 snitt för innevarande och föregående vecka. Rådata sparas aldrig i repot; bara
-den färdiga raden hamnar i index.html.
+den färdiga raden hamnar i index.html. Körs från Carls Mac (scripts/halsa_mac.sh),
+eftersom exporten ligger i iCloud Drive där.
 """
 from __future__ import annotations
 
@@ -37,7 +38,11 @@ def _varde(namn: str, p: dict) -> float | None:
 def las(sokvag: str | Path) -> dict[str, dict[dt.date, float]]:
     """Returnerar {metric: {datum: värde}}. Senare filer skriver över tidigare för samma dag."""
     sokvag = Path(sokvag)
-    filer = sorted(sokvag.glob("*.json")) if sokvag.is_dir() else [sokvag]
+    if sokvag.is_dir():
+        # Bara de senaste filerna behövs för två veckors snitt; äldst först så att nyare vinner.
+        filer = sorted(sokvag.rglob("*.json"), key=lambda f: f.stat().st_mtime)[-60:]
+    else:
+        filer = [sokvag]
     ut: dict[str, dict[dt.date, float]] = {m: {} for m in METRICS}
     for f in filer:
         raw = json.loads(f.read_text(encoding="utf-8"))
