@@ -2,7 +2,7 @@
 # Skicka veckosnitt från Apple Health till dashboarden. Körs på Carls Mac.
 #
 # HEALTH_EXPORT_DIR = mappen där Health Auto Export sparar JSON-filer i iCloud Drive,
-# t.ex. "$HOME/Library/Mobile Documents/com~apple~CloudDocs/Health Auto Export/im27".
+# hos Carl "$HOME/Library/Mobile Documents/iCloud~com~ifunography~HealthExport/Documents/Health Data".
 # Kan sättas i miljön eller i filen ~/.im27-halsa (en rad: HEALTH_EXPORT_DIR="...").
 set -euo pipefail
 

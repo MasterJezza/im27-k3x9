@@ -17,7 +17,9 @@ METRICS = {
     "heart_rate_variability": ("HRV", " ms", 0),
     "sleep_analysis": ("sömn", " h", 1),
     "weight_body_mass": ("vikt", " kg", 1),
+    "vo2_max": ("VO₂max-estimat", "", 1),
 }
+SENASTE = {"weight_body_mass": " kg", "vo2_max": ""}  # visas som senaste värde, inte snitt
 MAN_KORT = ["jan", "feb", "mar", "apr", "maj", "jun", "jul", "aug", "sep", "okt", "nov", "dec"]
 
 
@@ -40,7 +42,7 @@ def las(sokvag: str | Path) -> dict[str, dict[dt.date, float]]:
     sokvag = Path(sokvag)
     if sokvag.is_dir():
         # Bara de senaste filerna behövs för två veckors snitt; äldst först så att nyare vinner.
-        filer = sorted(sokvag.rglob("*.json"), key=lambda f: f.stat().st_mtime)[-60:]
+        filer = sorted(sokvag.rglob("*.json"), key=lambda f: f.name)[-60:]  # filnamnen innehåller datum
     else:
         filer = [sokvag]
     ut: dict[str, dict[dt.date, float]] = {m: {} for m in METRICS}
@@ -81,10 +83,10 @@ def rendera(data: dict[str, dict[dt.date, float]], mon: dt.date, idag: dt.date) 
     delar = []
     for namn, (etikett, enhet, n) in METRICS.items():
         serie = data.get(namn, {})
-        if namn == "weight_body_mass":
+        if namn in SENASTE:
             senaste = max((d for d in serie if d <= till), default=None)
             if senaste:
-                delar.append(f"{etikett} {_fmt(serie[senaste], 1)} kg ({senaste.day} {MAN_KORT[senaste.month-1]})")
+                delar.append(f"{etikett} {_fmt(serie[senaste], n)}{SENASTE[namn]} ({senaste.day} {MAN_KORT[senaste.month-1]})")
             continue
         nu, k = _snitt(serie, mon, till)
         if nu is None:

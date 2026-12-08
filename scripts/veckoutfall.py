@@ -30,6 +30,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))  # för halsa.py även med python -I
 TZ = ZoneInfo("Europe/Stockholm")
 
 DAGAR = ["Mån", "Tis", "Ons", "Tor", "Fre", "Lör", "Sön"]
